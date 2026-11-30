@@ -22,7 +22,7 @@
     inherit (cargoToml.package) version;
     pname = cargoToml.package.name;
 
-    nativeBuildInputs = lib.optionals stdenv.isDarwin [
+    nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
       libiconv
     ];
   };
